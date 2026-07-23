@@ -788,6 +788,7 @@ def setPropertyPageText(int i, def microblock){
 def bacnetAlarm(int i, def microblock){
   displayName(i, microblock);
   referenceName(i, microblock);
+  description(i, microblock);
   microblock.prop.'alarm text' = this.alarmText.toString();
   microblock.prop.'return text' = this.returnText.toString();
   microblock.prop.'return enabled' = returnMsgEnable;
