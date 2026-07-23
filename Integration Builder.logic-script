@@ -875,7 +875,7 @@ def generateIntegration(pointsList){
       validAnalogPointPath = path+"\\gray\\network_i_a2.logicsymbol";
       validDigitalPointPath = path+"\\gray\\network_i_b2.logicsymbol";
       validMultiPointPath = path+"\\gray\\network_i_m2.logicsymbol";
-      validAlarmPointPath = path+"\\gray\\network_alarm2.logicsymbol";
+      validAlarmPointPath = path+"\\gray\\network_alarm.logicsymbol";
       digitalHeaderPath = path+"\\gray\\digital_header.logicsymbol";
       alarmHeaderPath = path+"\\gray\\alarm_header.logicsymbol";
       textColorLegendPath = path+"\\gray\\text_color_legend.logicsymbol";
@@ -1058,6 +1058,9 @@ def generateIntegration(pointsList){
             if (type.contains('text')) {
               this.setPropertyPageText(analogPointLocations[i], delegate);
             }
+            if (type.contains('event')) {
+              this.bacnetAlarm(analogPointLocations[i], delegate);
+            }
           }
           if (this.ani2bni2Type == true){
             this.renameLabel(analogPointLocations[i], pointType, nameForLabel, delegate);
@@ -1108,6 +1111,9 @@ def generateIntegration(pointsList){
             }
             if (type.contains('text')) {
               this.setPropertyPageText(multiPointLocations[i], delegate);
+            }
+            if (type.contains('event')) {
+              this.bacnetAlarm(multiPointLocations[i], delegate);
             }
           }
           if (this.ani2bni2Type == true){
@@ -1170,6 +1176,9 @@ def generateIntegration(pointsList){
             }
             if (type.contains('text')) {
               this.setPropertyPageText(digitalPointLocations[i], delegate);
+            }
+            if (type.contains('event')) {
+              this.bacnetAlarm(digitalPointLocations[i], delegate);
             }
           }
           if (this.ani2bni2Type == true){
